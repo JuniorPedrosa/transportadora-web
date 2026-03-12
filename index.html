@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="Transportadora Recreio: transporte com segurança, pontualidade e processos certificados." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; frame-src https://www.google.com https://maps.google.com; media-src 'self' https:; connect-src 'self'; base-uri 'self'; form-action 'self'" />
+  <title>Transportadora Recreio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050912;
+      --bg-soft: #0c152d;
+      --surface: rgba(18, 30, 58, 0.88);
+      --text: #ecf2ff;
+      --muted: #b8c7ed;
+      --primary: #4f8cff;
+      --accent: #f6c400;
+      --success: #25d366;
+      --line: rgba(255,255,255,.16);
+      --shadow: 0 16px 44px rgba(0,0,0,.35);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, #12244f 0%, transparent 34%),
+        radial-gradient(circle at left, #081022 0%, transparent 43%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    .container { width: min(1200px, 92vw); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: linear-gradient(to right, rgba(5, 9, 18, .88), rgba(10, 18, 36, .9));
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      padding: 6px 10px;
+      isolation: isolate;
+    }
+
+    .logo::before {
+      content: "";
+      position: absolute;
+      inset: -12px -16px;
+      z-index: -1;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 32% 44%, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .76) 38%, rgba(255, 255, 255, .18) 66%, rgba(255, 255, 255, 0) 80%),
+        radial-gradient(circle at 70% 50%, rgba(246, 196, 0, .34) 0%, rgba(79, 140, 255, .2) 46%, rgba(0,0,0,0) 78%);
+      box-shadow: 0 0 24px rgba(255, 255, 255, .22), 0 0 28px rgba(246, 196, 0, .2);
+      filter: blur(3px);
+    }
+
+    .logo img {
+      width: clamp(180px, 19vw, 320px);
+      height: auto;
+      display: block;
+      filter: brightness(1.08) contrast(1.08) drop-shadow(0 0 12px rgba(255,255,255,.22));
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: .25s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+      text-shadow: 0 0 16px rgba(79, 140, 255, .6);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: grid;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      isolation: isolate;
+    }
+
+    .hero-carousel {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity .9s ease, transform 1.6s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.1) contrast(1.06);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(5,9,18,.8), rgba(5,9,18,.55)),
+        linear-gradient(to top, rgba(5,9,18,.75), rgba(5,9,18,.12));
+      z-index: -1;
+    }
+
+    .hero h1 {
+      font-family: Montserrat, sans-serif;
+      font-size: clamp(2rem, 4.1vw, 3.5rem);
+      line-height: 1.08;
+      max-width: 16ch;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
+
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(0,0,0,.32);
+      filter: brightness(1.05);
+    }
+
+    .btn-whats {
+      color: #fff;
+      background: linear-gradient(140deg, #1fc65a, #25d366);
+      animation: pulse 2.8s infinite;
+    }
+
+    .btn-maps {
+      color: #101726;
+      background: linear-gradient(140deg, var(--accent), #ffad3b);
+    }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+      55% { box-shadow: 0 0 0 11px rgba(37, 211, 102, .22); }
+    }
+
+    .carousel-dots {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.6);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      box-shadow: 0 0 16px rgba(79,140,255,.5);
+    }
+
+    section { padding: 86px 0; }
+
+    h2 {
+      font-family: Montserrat, sans-serif;
+      font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+      margin-bottom: 12px;
+    }
+
+    .cards, .services, .metrics {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .card, .service, .metric, .contact-card, .garage-box, .timeline-item {
+      background: linear-gradient(160deg, rgba(20, 33, 64, .94), rgba(9, 15, 29, .94));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+    }
+
+    .card img, .service img { width: 48px; height: 48px; object-fit: contain; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+      align-items: center;
+    }
+
+    .about-photo, .garage-photo {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .services .service {
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 112px;
+    }
+
+    .garage-box { padding: 26px; }
+
+    .garage-list {
+      margin-top: 14px;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .garage-list li::before {
+      content: "✓";
+      color: var(--success);
+      margin-right: 8px;
+      font-weight: 700;
+    }
+
+    .metrics .metric { padding: 20px; text-align: center; }
+    .metric strong {
+      display: block;
+      font-size: 1.8rem;
+      font-family: Montserrat, sans-serif;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .metric span { color: var(--muted); }
+
+    .timeline {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .timeline-item { padding: 18px; }
+    .timeline-item h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      color: #d8e5ff;
+    }
+    .timeline-item p { color: var(--muted); }
+
+    .contact-card { padding: 28px; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .contact-item a {
+      color: #bfd0ff;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover { text-decoration: underline; }
+
+    .map-frame {
+      width: 100%;
+      min-height: 320px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #48f687, #17a649);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 28px rgba(0,0,0,.35);
+      text-decoration: none;
+      z-index: 998;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .whatsapp-float img { width: 30px; height: 30px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 34px, 0) scale(.97);
+      transition: opacity .85s cubic-bezier(.2,.65,.2,1), transform .85s cubic-bezier(.2,.65,.2,1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (max-width: 860px) {
+      nav ul {
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        background: rgba(8, 15, 32, .97);
+        border-bottom: 1px solid var(--line);
+        padding: 18px;
+      }
+
+      nav ul.active { display: flex; }
+      .menu-toggle { display: block; }
+      .grid { grid-template-columns: 1fr; }
+      .hero { min-height: 72vh; }
+      .logo img { width: clamp(150px, 46vw, 240px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#home" aria-label="Transportadora Recreio - início">
+          <img src="assets/img/logo-recreio.png" alt="Logo Transportadora Recreio" />
+        </a>
+
+        <button id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+
+        <ul id="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#sobre">Quem Somos</a></li>
+          <li><a href="#garagem">Nossa Garagem</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-carousel" aria-label="Carrossel da frota">
+      <figure class="hero-slide active">
+        <img src="assets/img/slide-01.jpeg" alt="Caminhão da Transportadora Recreio visto de frente" loading="eager" />
+      </figure>
+      <figure class="hero-slide">
+        <img src="assets/img/slide-02.jpeg" alt="Composição da frota da Transportadora Recreio" loading="eager" />
+      </figure>
+    </div>
+
+    <div class="container">
+      <div class="reveal" data-delay="0">
+        <h1>Segurança e tecnologia em cada rota</h1>
+        <p>
+          Transporte de cargas com padrão de qualidade, disciplina operacional e atendimento próximo.
+          Na Transportadora Recreio, cada viagem começa com processo, controle e responsabilidade.
+        </p>
+        <div class="btns">
+          <a class="btn btn-whats" target="_blank" rel="noopener noreferrer" href="https://wa.me/556291952992">Fale no WhatsApp</a>
+          <a class="btn btn-maps" target="_blank" rel="noopener noreferrer" href="https://share.google/MUKr620oaCRjk1XtC">Ver Localização</a>
+        </div>
+        <div class="carousel-dots" id="carouselDots" aria-label="Controles do carrossel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container cards">
+      <article class="card reveal" data-delay="0"><img src="assets/img/card-transporte.png" alt="" /><span>Transporte seguro de cargas</span></article>
+      <article class="card reveal" data-delay="70"><img src="assets/img/card-iso.png" alt="" /><span>ISO 9001 – Qualidade certificada</span></article>
+      <article class="card reveal" data-delay="140"><img src="assets/img/card-sasmaq.png" alt="" /><span>Certificação SASSMAQ</span></article>
+      <article class="card reveal" data-delay="210"><img src="assets/img/card-pontualidade.png" alt="" /><span>Pontualidade em cada entrega</span></article>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="container grid">
+      <div class="reveal" data-delay="0">
+        <h2>Quem Somos</h2>
+        <p>
+          A <strong>Transportadora Recreio</strong> atua com foco total em segurança, qualidade e cumprimento de prazos.
+          Nossa equipe é treinada para operar com padrão técnico e atenção aos detalhes em toda a jornada logística.
+        </p>
+        <br />
+        <p>
+          Investimos continuamente em pessoas, frota e controle operacional para manter a confiabilidade que nossos clientes esperam.
+        </p>
+      </div>
+      <img class="about-photo reveal" data-delay="120" src="assets/img/servico.jpeg" alt="Equipe da Transportadora Recreio" loading="lazy" />
+    </div>
+  </section>
+
+  <section id="garagem">
+    <div class="container grid">
+      <img class="garage-photo reveal" data-delay="0" src="assets/img/garage.jpg" alt="Área de garagem e preparação dos caminhões" loading="lazy" />
+      <div class="garage-box reveal" data-delay="120">
+        <h2>Nossa Garagem e Processos</h2>
+        <p>
+          Antes de cada viagem, realizamos rotina de manutenção preventiva e checklist técnico de entrada e saída.
+          Esse cuidado reduz risco operacional e reforça a segurança da carga e do motorista.
+        </p>
+        <ul class="garage-list">
+          <li>Inspeção mecânica e visual dos veículos antes da saída.</li>
+          <li>Checklist de retorno para validar condições pós-viagem.</li>
+          <li>Registro e rastreabilidade dos apontamentos operacionais.</li>
+          <li>Processos padronizados que diferenciam nossa operação.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="reveal" data-delay="0">Números que sustentam nossa operação</h2>
+      <div class="metrics">
+        <article class="metric reveal" data-delay="0"><strong>24h</strong><span>Monitoramento e apoio operacional</span></article>
+        <article class="metric reveal" data-delay="70"><strong>100%</strong><span>Checklist de entrada e saída da frota</span></article>
+        <article class="metric reveal" data-delay="140"><strong>ISO 9001</strong><span>Processos com melhoria contínua</span></article>
+        <article class="metric reveal" data-delay="210"><strong>Foco total</strong><span>Pontualidade e segurança nas entregas</span></article>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal" data-delay="0">
+          <h3>1. Preparação</h3>
+          <p>Planejamento da rota, conferência documental e checklist técnico do conjunto.</p>
+        </article>
+        <article class="timeline-item reveal" data-delay="80">
+          <h3>2. Execução da viagem</h3>
+          <p>Acompanhamento operacional e comunicação ativa para garantir previsibilidade.</p>
+        </article>
+        <article class="timeline-item reveal" data-delay="160">
+          <h3>3. Retorno e controle</h3>
+          <p>Checklist de saída/retorno e tratativa dos apontamentos para manter o padrão.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="container">
+      <h2 class="reveal" data-delay="0">Nossos Serviços</h2>
+      <div class="services">
+        <article class="service reveal" data-delay="0"><img src="assets/img/card-transporte.png" alt="" /><span>Transporte rodoviário com segurança e agilidade</span></article>
+        <article class="service reveal" data-delay="80"><img src="assets/img/card-location.png" alt="" /><span>Distribuição regional com rotas planejadas</span></article>
+        <article class="service reveal" data-delay="160"><img src="assets/img/card-fuel-tank.png" alt="" /><span>Logística dedicada para distribuidoras e postos</span></article>
+        <article class="service reveal" data-delay="240"><img src="assets/img/card-calendar.png" alt="" /><span>Coletas programadas conforme demanda</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container grid">
+      <div class="contact-card reveal" data-delay="0">
+        <h2>Fale com a Transportadora Recreio</h2>
+        <p>Solicite seu orçamento. Nossa equipe está pronta para atender com rapidez, segurança e clareza.</p>
+
+        <div class="contact-item"><img src="assets/img/whatsapp-icon.png" alt="" /><a target="_blank" rel="noopener noreferrer" href="https://wa.me/556291952992">(62) 9195-2992</a></div>
+        <div class="contact-item"><img src="assets/img/instagram-icon.png" alt="" /><a target="_blank" rel="noopener noreferrer" href="https://instagram.com/transportadorarecreio">@transportadorarecreio</a></div>
+        <div class="contact-item"><img src="assets/img/maps-icon.png" alt="" /><a target="_blank" rel="noopener noreferrer" href="https://share.google/MUKr620oaCRjk1XtC">Ver no Google Maps</a></div>
+      </div>
+
+      <iframe
+        class="map-frame reveal"
+        data-delay="120"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3821.190886318367!2d-49.10770622409208!3d-16.717324746359278!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935ee79893cd3593%3A0x3838b47ff78ac038!2sTransportadora%20Recreio!5e0!3m2!1spt-BR!2sbr!4v1772038658189!5m2!1spt-BR!2sbr"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa da Transportadora Recreio"
+      ></iframe>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 Transportadora Recreio - Todos os direitos reservados</div>
+  </footer>
+
+  <a class="whatsapp-float" target="_blank" rel="noopener noreferrer" href="https://wa.me/556291952992" aria-label="Falar no WhatsApp">
+    <img src="assets/img/whatsapp-float.png" alt="" />
+  </a>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('menu');
+
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      menu.classList.toggle('active');
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const slides = Array.from(document.querySelectorAll('.hero-slide'));
+    const dotsContainer = document.getElementById('carouselDots');
+    let currentSlide = 0;
+    let intervalId;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = `dot ${index === 0 ? 'active' : ''}`;
+      dot.setAttribute('aria-label', `Ir para slide ${index + 1}`);
+      dot.addEventListener('click', () => {
+        showSlide(index);
+        restartAutoPlay();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(document.querySelectorAll('.dot'));
+
+    function showSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+
+      currentSlide = index;
+
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+
+    function restartAutoPlay() {
+      clearInterval(intervalId);
+      intervalId = setInterval(() => {
+        showSlide((currentSlide + 1) % slides.length);
+      }, 5200);
+    }
+
+    restartAutoPlay();
+
+    const revealElements = Array.from(document.querySelectorAll('.reveal'));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const delay = Number(entry.target.dataset.delay || 0);
+          entry.target.style.transitionDelay = `${delay}ms`;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: '0px 0px -8% 0px',
+      threshold: 0.16,
+    });
+
+    revealElements.forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
